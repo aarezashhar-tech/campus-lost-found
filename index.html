@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login - Campus Archive</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="manifest" href="/manifest.json">
+    <script>
+      window.onerror = function(msg, url, line, col, error) {
+        console.error("Global Error:", msg, {url, line, col, error});
+        return false;
+      };
+      window.onunhandledrejection = function(event) {
+        console.error("Unhandled Promise Rejection:", event.reason);
+      };
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) {
+            registration.unregister();
+          }
+        });
+      }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#944700",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#3b4951",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "on-primary-container": "#fffdff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#56656e",
+                        "inverse-primary": "#a5c8ff",
+                        "secondary-fixed-dim": "#bac9d3",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#1976d2",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#733600",
+                        "secondary-fixed": "#d6e5ef",
+                        "tertiary-container": "#ba5b00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fffeff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#717783",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "outline-variant": "#c1c6d4",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary-fixed": "#ffdbc7",
+                        "secondary": "#526069",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-tint": "#005faf",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-variant": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "primary": "#005dac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414752",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0f1d25",
+                        "secondary-container": "#d3e2ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { opacity: 0; }
+    </style>
+</head>
+
+<body
+    class="bg-background font-body text-on-background min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary">
+    <!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-surface/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-outline-variant/20 shadow-sm font-display transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex-shrink-0 flex items-center">
+                <a class="text-xl font-bold tracking-tight flex items-center gap-2 text-primary focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" href="home.html" aria-label="Home - Campus Lost & Found">
+                    <span aria-hidden="true" class="material-symbols-outlined text-primary">search</span>
+                    <span>Campus Lost &amp; Found</span>
+                </a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <div class="flex items-center gap-4">
+                    <div id="desktop-user-menu" class="hidden md:flex items-center gap-4">
+                        <span id="nav-user-email-desktop" class="text-sm font-medium text-secondary truncate max-w-[150px]" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <!-- Removed on index.html -->
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Slide-out Drawer -->
+<div id="mobile-drawer-overlay" class="fixed inset-0 bg-on-background/50 z-40 hidden transition-opacity duration-300 opacity-0" aria-hidden="true"></div>
+<div id="mobile-drawer" class="fixed top-0 right-0 h-full w-64 bg-surface z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col" aria-label="Mobile Menu" tabindex="-1">
+    <div class="p-4 flex justify-between items-center border-b border-outline-variant/20">
+        <span class="font-bold text-primary">Menu</span>
+        <button id="mobile-menu-close-btn" class="p-2 text-on-surface hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" aria-label="Close menu">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+    </div>
+    <div class="flex flex-col p-4 gap-4 flex-grow">
+        <a class="text-on-surface hover:text-primary font-medium text-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" href="home.html">Home</a>
+        <a class="text-on-surface hover:text-primary font-medium text-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" href="post.html">Post Item</a>
+    </div>
+    <div class="p-4 border-t border-outline-variant/20 bg-surface-container-lowest hidden" id="mobile-auth-container-wrapper">
+        <div id="mobile-auth-container">
+            <div id="mobile-user-menu" class="hidden flex-col gap-3">
+                <span id="nav-user-email-mobile" class="text-sm font-medium text-secondary truncate block text-center" aria-live="polite"></span>
+                <button id="nav-logout-btn-mobile" class="w-full bg-surface-container-high text-error px-6 py-3 min-h-[44px] rounded-lg font-medium hover:bg-surface-container-highest transition-colors focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 flex justify-center items-center gap-2" aria-label="Logout">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">logout</span> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Main Content -->
+    <main
+        class="flex-grow flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 mt-20 relative overflow-hidden">
+        <!-- Three.js Background -->
+        <div id="three-canvas-container" class="absolute inset-0 z-0 pointer-events-none opacity-40"></div>
+        <!-- Abstract Background Decoration -->
+        <div
+            class="absolute inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center opacity-30">
+            <div
+                class="w-[800px] h-[800px] bg-gradient-to-br from-primary-fixed to-surface-container rounded-full blur-3xl opacity-50 transform -translate-y-1/4 translate-x-1/4">
+            </div>
+            <div
+                class="w-[600px] h-[600px] bg-gradient-to-tl from-secondary-container to-surface rounded-full blur-3xl opacity-40 transform translate-y-1/4 -translate-x-1/4">
+            </div>
+        </div>
+        <div
+            class="relative z-10 w-full max-w-md bg-surface-container-lowest rounded-xl p-8 sm:p-12 text-center shadow-[0_24px_40px_rgba(0,95,175,0.06)] border border-outline-variant/15">
+            <div class="mb-8">
+                <div
+                    class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container text-on-primary-container mb-6 shadow-[0_8px_20px_rgba(0,95,175,0.1)]">
+                    <span aria-hidden="true" class="material-symbols-outlined text-3xl" data-icon="school"
+                        data-weight="fill" style="font-variation-settings: 'FILL' 1;">school</span>
+                </div>
+                <h1 class="text-3xl font-headline font-bold text-on-surface mb-2 tracking-tight">Welcome to Campus Lost
+                    &amp; Found</h1>
+                <p class="text-secondary text-base leading-relaxed">Access the ethereal archive to reunite with your
+                    lost items or report found belongings.</p>
+            </div>
+            <div class="space-y-6">
+                <button id="login-btn" aria-label="Sign in with Email"
+                    class="w-full flex items-center justify-center gap-3 px-6 py-4 min-h-[44px] bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-DEFAULT font-medium text-lg hover:shadow-[0_12px_24px_rgba(0,95,175,0.15)] transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface"
+                    type="button">
+                    <span aria-hidden="true" class="material-symbols-outlined" data-icon="mail">mail</span>
+                    Sign in with Email
+                </button>
+                <div class="relative flex items-center py-2" aria-hidden="true">
+                    <div class="flex-grow border-t border-outline-variant/30"></div>
+                    <span class="flex-shrink-0 mx-4 text-outline text-sm uppercase tracking-wider font-medium">Or</span>
+                    <div class="flex-grow border-t border-outline-variant/30"></div>
+                </div>
+                <button id="guest-btn" aria-label="Continue with Guest Access"
+                    class="w-full flex items-center justify-center gap-3 px-6 py-4 min-h-[44px] bg-surface-container-low text-on-surface rounded-DEFAULT font-medium text-base hover:bg-surface-container-highest transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface"
+                    type="button">
+                    Guest Access
+                </button>
+            </div>
+        </div>
+    </main>
+    <!-- Minimal Footer -->
+    <footer class="py-8 text-center text-sm text-secondary font-label bg-surface">
+        <p>Protected by Campus Security. <a class="text-primary hover:text-primary-container transition-colors"
+                href="#">Privacy Policy</a></p>
+    </footer>
+    <script type="module">
+        import { auth } from './firebase-config.js';
+        import { GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+        // --- Mobile Drawer Logic ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuCloseBtn = document.getElementById('mobile-menu-close-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+
+        function openDrawer() {
+            mobileDrawerOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                mobileDrawerOverlay.classList.remove('opacity-0');
+                mobileDrawer.classList.remove('translate-x-full');
+            }, 10);
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            mobileDrawer.focus();
+        }
+
+        function transitionTo(url) {
+            gsap.to(document.body, {
+                opacity: 0,
+                duration: 0.4,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    window.location.href = url;
+                }
+            });
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.add('translate-x-full');
+            mobileDrawerOverlay.classList.add('opacity-0');
+            setTimeout(() => {
+                mobileDrawerOverlay.classList.add('hidden');
+            }, 300);
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
+        if (mobileMenuCloseBtn) mobileMenuCloseBtn.addEventListener('click', closeDrawer);
+        if (mobileDrawerOverlay) mobileDrawerOverlay.addEventListener('click', closeDrawer);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !mobileDrawer.classList.contains('translate-x-full')) {
+                closeDrawer();
+            }
+        });
+
+        // --- Auth UI Logic & View Toggle ---
+        const loginBtns = {
+            desktop: document.getElementById('nav-login-btn-desktop'),
+            mobile: document.getElementById('nav-login-btn-mobile')
+        };
+        const userMenus = {
+            desktop: document.getElementById('desktop-user-menu'),
+            mobile: document.getElementById('mobile-user-menu')
+        };
+        const emailSpans = {
+            desktop: document.getElementById('nav-user-email-desktop'),
+            mobile: document.getElementById('nav-user-email-mobile')
+        };
+        const logoutBtns = {
+            mobile: document.getElementById('nav-logout-btn-mobile')
+        };
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                // Toggle desktop/mobile nav elements
+                if (loginBtns.desktop) loginBtns.desktop.classList.add('hidden');
+                if (loginBtns.mobile) {
+                    loginBtns.mobile.classList.add('hidden');
+                    loginBtns.mobile.classList.remove('flex');
+                }
+                
+                if (userMenus.desktop) {
+                    userMenus.desktop.classList.remove('hidden');
+                    userMenus.desktop.classList.add('md:flex');
+                }
+                if (userMenus.mobile) {
+                    userMenus.mobile.classList.remove('hidden');
+                    userMenus.mobile.classList.add('flex');
+                }
+                
+                if (emailSpans.desktop) emailSpans.desktop.textContent = user.email;
+                if (emailSpans.mobile) emailSpans.mobile.textContent = user.email;
+
+                // Auto-redirect since user is on login page
+                transitionTo('home.html');
+            } else {
+                if (loginBtns.desktop) loginBtns.desktop.classList.remove('hidden');
+                if (loginBtns.mobile) {
+                    loginBtns.mobile.classList.remove('hidden');
+                    loginBtns.mobile.classList.add('flex');
+                }
+                
+                if (userMenus.desktop) {
+                    userMenus.desktop.classList.add('hidden');
+                    userMenus.desktop.classList.remove('md:flex');
+                }
+                if (userMenus.mobile) {
+                    userMenus.mobile.classList.add('hidden');
+                    userMenus.mobile.classList.remove('flex');
+                }
+            }
+        });
+
+        const handleLogout = () => {
+            signOut(auth).then(() => {
+                transitionTo('index.html');
+            }).catch(err => alert("Error logging out: " + err.message));
+        };
+        
+        if (logoutBtns.mobile) logoutBtns.mobile.addEventListener('click', handleLogout);
+
+        const loginBtn = document.getElementById('login-btn');
+        const guestBtn = document.getElementById('guest-btn');
+
+        loginBtn.addEventListener('click', () => {
+            loginBtn.disabled = true;
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<span class="animate-spin rounded-full h-5 w-5 border-2 border-on-primary border-t-transparent inline-block"></span> Signing in...';
+
+            const provider = new GoogleAuthProvider();
+            signInWithPopup(auth, provider)
+                .then((result) => {
+                    const email = result.user.email;
+                    if (email.endsWith('@gmail.com')) {
+                        transitionTo('home.html');
+                    } else {
+                        signOut(auth);
+                        alert("Access Denied: Please use your valid @gmail.com email address.");
+                        loginBtn.disabled = false;
+                        loginBtn.innerHTML = originalText;
+                    }
+                })
+                .catch((error) => {
+                    alert("Error logging in: " + error.message);
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = originalText;
+                });
+        });
+
+        guestBtn.addEventListener('click', () => {
+            transitionTo('home.html');
+        });
+
+        // GSAP Animations
+        document.addEventListener("DOMContentLoaded", () => {
+          try {
+            // Fade in the login card smoothly
+            gsap.from(".max-w-md", { opacity: 0, y: 40, duration: 1, ease: "power3.out" });
+
+            // Floating subtle background animation
+            gsap.to(".bg-gradient-to-br", { y: "+=30", x: "+=20", duration: 4, yoyo: true, repeat: -1, ease: "sine.inOut" });
+            gsap.to(".bg-gradient-to-tl", { y: "-=30", x: "-=20", duration: 5, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1 });
+
+            // Button shine effect on hover
+            const loginBtn = document.getElementById("login-btn");
+            if (loginBtn) {
+                loginBtn.style.overflow = "hidden";
+                loginBtn.style.position = "relative";
+                const shine = document.createElement("div");
+                shine.style.position = "absolute";
+                shine.style.top = "0";
+                shine.style.left = "-100%";
+                shine.style.width = "50%";
+                shine.style.height = "100%";
+                shine.style.background = "linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%)";
+                shine.style.transform = "skewX(-25deg)";
+                loginBtn.appendChild(shine);
+                
+                loginBtn.addEventListener("mouseenter", () => {
+                    gsap.fromTo(shine, { left: "-100%" }, { left: "200%", duration: 0.6, ease: "power2.inOut" });
+                });
+            }
+
+            // Three.js 3D Background Animation
+            const initThreeJS = () => {
+                const container = document.getElementById('three-canvas-container');
+                if (!container) return;
+
+                const scene = new THREE.Scene();
+
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                camera.position.z = 20;
+
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(window.devicePixelRatio);
+                container.appendChild(renderer.domElement);
+
+                // Soft blue colors matching the app theme
+                const colors = [0x005dac, 0xa5c8ff, 0xd4e3ff, 0x1976d2];
+                const geometries = [
+                    new THREE.BoxGeometry(1.5, 1.5, 1.5),
+                    new THREE.SphereGeometry(1.2, 32, 32),
+                    new THREE.TetrahedronGeometry(1.5),
+                    new THREE.OctahedronGeometry(1.5)
+                ];
+
+                const shapes = [];
+
+                // Create floating shapes
+                for (let i = 0; i < 25; i++) {
+                    const geo = geometries[Math.floor(Math.random() * geometries.length)];
+                    const mat = new THREE.MeshStandardMaterial({
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        transparent: true,
+                        opacity: 0.6,
+                        roughness: 0.2,
+                        metalness: 0.1
+                    });
+
+                    const mesh = new THREE.Mesh(geo, mat);
+                    
+                    // Random positions
+                    mesh.position.x = (Math.random() - 0.5) * 50;
+                    mesh.position.y = (Math.random() - 0.5) * 50;
+                    mesh.position.z = (Math.random() - 0.5) * 20 - 5;
+
+                    // Random rotation
+                    mesh.rotation.x = Math.random() * Math.PI;
+                    mesh.rotation.y = Math.random() * Math.PI;
+
+                    // Animation parameters
+                    mesh.userData = {
+                        rx: (Math.random() - 0.5) * 0.01,
+                        ry: (Math.random() - 0.5) * 0.01,
+                        dy: (Math.random() - 0.5) * 0.03
+                    };
+
+                    scene.add(mesh);
+                    shapes.push(mesh);
+                }
+
+                // Lights
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+                scene.add(ambientLight);
+
+                const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+                dirLight.position.set(10, 20, 10);
+                scene.add(dirLight);
+
+                // Animation Loop
+                const animate = () => {
+                    requestAnimationFrame(animate);
+
+                    shapes.forEach(shape => {
+                        shape.rotation.x += shape.userData.rx;
+                        shape.rotation.y += shape.userData.ry;
+                        shape.position.y += shape.userData.dy;
+
+                        // Wrap around if it floats out of bounds
+                        if (shape.position.y > 25) shape.position.y = -25;
+                        if (shape.position.y < -25) shape.position.y = 25;
+                    });
+
+                    renderer.render(scene, camera);
+                };
+
+                animate();
+
+                // Handle resize
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+            }
+            initThreeJS();
+
+            // Page fade in
+            gsap.to(document.body, { opacity: 1, duration: 0.4, ease: "power2.inOut" });
+
+            // Intercept all link clicks for smooth transition
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('a');
+                if (link && link.href && !link.target && !link.href.startsWith('#') && !link.href.startsWith('mailto:') && link.hostname === window.location.hostname) {
+                    e.preventDefault();
+                    transitionTo(link.href);
+                }
+            });
+          } catch (err) {
+            console.error("Initialization Error Boundary:", err);
+            // Fallback for critical failure
+            document.body.style.opacity = "1";
+          }
+        });
+    </script>
+</body>
+
+</html>

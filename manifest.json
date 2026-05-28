@@ -1,0 +1,20 @@
+{
+  "name": "Campus Lost & Found",
+  "short_name": "Campus L&F",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f7f9fb",
+  "theme_color": "#005dac",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/005dac/ffffff?text=LF",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/005dac/ffffff?text=LF",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

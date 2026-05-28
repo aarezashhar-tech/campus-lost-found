@@ -1,0 +1,596 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Campus Lost &amp; Found - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json">
+<script>
+  window.onerror = function(msg, url, line, col, error) {
+    console.error("Global Error:", msg, {url, line, col, error});
+    return false;
+  };
+  window.onunhandledrejection = function(event) {
+    console.error("Unhandled Promise Rejection:", event.reason);
+  };
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+      for(let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#944700",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#3b4951",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "on-primary-container": "#fffdff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#56656e",
+                        "inverse-primary": "#a5c8ff",
+                        "secondary-fixed-dim": "#bac9d3",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#1976d2",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#733600",
+                        "secondary-fixed": "#d6e5ef",
+                        "tertiary-container": "#ba5b00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fffeff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#717783",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "outline-variant": "#c1c6d4",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary-fixed": "#ffdbc7",
+                        "secondary": "#526069",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-tint": "#005faf",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-variant": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "primary": "#005dac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414752",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0f1d25",
+                        "secondary-container": "#d3e2ed"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-surface/80 backdrop-blur-[20px];
+            }
+            .primary-gradient {
+                @apply bg-gradient-to-r from-primary to-primary-container;
+            }
+        }
+        body { opacity: 0; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-surface/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-outline-variant/20 shadow-sm font-display transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex-shrink-0 flex items-center">
+                <a class="text-xl font-bold tracking-tight flex items-center gap-2 text-primary focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" href="home.html" aria-label="Home - Campus Lost & Found">
+                    <span aria-hidden="true" class="material-symbols-outlined text-primary">search</span>
+                    <span>Campus Lost &amp; Found</span>
+                </a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="text-primary font-semibold px-4 py-2 rounded-lg bg-primary-container/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary text-sm tracking-wide" href="home.html">Home</a>
+                <a class="text-slate-600 hover:text-primary font-medium transition-colors duration-200 text-sm tracking-wide focus:outline-none focus:ring-2 focus:ring-primary rounded px-4 py-2" href="post.html">Post Item</a>
+                
+                <div class="flex items-center gap-4">
+                    <button id="nav-login-btn-desktop" class="hidden md:block bg-primary text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="event.preventDefault(); window.transitionTo('index.html')" aria-label="Login">Login</button>
+                    <div id="desktop-user-menu" class="hidden md:flex items-center gap-4">
+                        <span id="nav-user-email-desktop" class="text-sm font-medium text-secondary truncate max-w-[150px]" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="flex items-center ml-4">
+                <button id="mobile-menu-btn" class="p-2 text-on-surface hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" aria-expanded="false" aria-label="Open menu" aria-controls="mobile-drawer">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Slide-out Drawer -->
+<div id="mobile-drawer-overlay" class="fixed inset-0 bg-on-background/50 z-40 hidden transition-opacity duration-300 opacity-0" aria-hidden="true"></div>
+<div id="mobile-drawer" class="fixed top-0 right-0 h-full w-64 bg-surface z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col" aria-label="Mobile Menu" tabindex="-1">
+    <div class="p-4 flex justify-between items-center border-b border-outline-variant/20">
+        <span class="font-bold text-primary">Menu</span>
+        <button id="mobile-menu-close-btn" class="p-2 text-on-surface hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" aria-label="Close menu">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+    </div>
+    <div class="flex flex-col p-4 gap-4 flex-grow">
+        <a class="text-primary font-bold text-lg py-2 px-4 bg-primary-container/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" href="home.html">Home</a>
+        <a class="text-on-surface hover:text-primary font-medium text-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" href="post.html">Post Item</a>
+    </div>
+    <div class="p-4 border-t border-outline-variant/20 bg-surface-container-lowest">
+        <div id="mobile-auth-container">
+            <button id="nav-login-btn-mobile" class="w-full bg-primary text-white px-6 py-3 min-h-[44px] rounded-lg font-medium hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex justify-center items-center gap-2" onclick="event.preventDefault(); window.transitionTo('index.html')" aria-label="Login">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">login</span> Login
+            </button>
+            <div id="mobile-user-menu" class="hidden flex-col gap-3">
+                <span id="nav-user-email-mobile" class="text-sm font-medium text-secondary truncate block text-center" aria-live="polite"></span>
+                <button id="nav-logout-btn-mobile" class="w-full bg-surface-container-high text-error px-6 py-3 min-h-[44px] rounded-lg font-medium hover:bg-surface-container-highest transition-colors focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 flex justify-center items-center gap-2" aria-label="Logout">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">logout</span> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Guest Banner -->
+<div id="guest-banner" class="hidden mt-16 bg-surface-container-highest border-b border-outline-variant/20 py-3 px-4 text-center">
+    <p class="text-sm font-medium text-secondary">
+        Browsing as guest — <a href="index.html" class="text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded" aria-label="Login to post items">login to post items</a>
+    </p>
+</div>
+
+<!-- Main Content Area -->
+<main class="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+<!-- Hero Section -->
+<section class="text-center space-y-6 pt-8 pb-4">
+<h1 class="text-4xl md:text-5xl font-headline font-semibold text-on-surface tracking-tight">Campus Lost &amp; Found</h1>
+<p class="text-lg text-secondary max-w-2xl mx-auto leading-relaxed">A curated gallery of lost and found items across campus. Search below or browse recent discoveries.</p>
+<!-- Search Bar & Refresh -->
+<div class="max-w-xl mx-auto mt-8 flex flex-col sm:flex-row gap-3 relative group items-stretch">
+<div class="relative flex-grow">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" aria-hidden="true">search</span>
+</div>
+<input aria-label="Search lost items" class="w-full bg-surface-container-high border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder-outline focus:ring-2 focus:ring-surface-tint focus:ring-opacity-50 transition-all duration-300 shadow-sm group-hover:bg-surface-container-highest min-h-[44px]" placeholder="Search lost items..." type="text">
+</div>
+<button id="refresh-btn" class="flex items-center justify-center gap-2 px-6 py-4 sm:py-0 bg-surface-container-high text-on-surface font-medium hover:bg-surface-container-highest transition-colors rounded-xl min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Refresh items">
+<span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+<span class="sm:hidden">Refresh</span>
+</button>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap justify-center gap-3 mt-6" role="group" aria-label="Filter items">
+<button class="px-5 py-3 min-h-[44px] rounded-full bg-surface-container-high text-on-surface font-medium hover:bg-surface-container-highest transition-colors focus:outline-none focus:ring-2 focus:ring-primary" aria-pressed="true">All Items</button>
+<button class="px-5 py-3 min-h-[44px] rounded-full bg-primary-fixed text-on-primary-fixed font-medium hover:bg-primary-fixed-dim transition-colors focus:outline-none focus:ring-2 focus:ring-primary" aria-pressed="false">Found</button>
+<button class="px-5 py-3 min-h-[44px] rounded-full bg-tertiary-container text-on-tertiary-container font-medium hover:opacity-90 transition-colors focus:outline-none focus:ring-2 focus:ring-primary" aria-pressed="false">Lost</button>
+</div>
+</section>
+
+<!-- Bento Grid Feed Container (Dynamically populated) -->
+<section id="items-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8" aria-live="polite"></section>
+
+<!-- Infinite Scroll Sentinel -->
+<div id="sentinel" class="py-12 flex justify-center items-center gap-4">
+  <div id="sentinel-spinner" class="animate-spin rounded-full h-10 w-10 border-4 border-surface-container-highest border-t-primary hidden" aria-hidden="true"></div>
+  <p id="sentinel-text" class="text-secondary font-medium hidden">Loading more items...</p>
+</div>
+
+</main>
+<script type="module">
+  import { signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import { auth } from './firebase-config.js';
+  import { supabase } from './supabase-config.js';
+
+  window.transitionTo = function(url) {
+      gsap.to(document.body, {
+          opacity: 0,
+          duration: 0.4,
+          ease: "power2.inOut",
+          onComplete: () => {
+              window.location.href = url;
+          }
+      });
+  };
+
+  // --- Mobile Drawer Logic ---
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenuCloseBtn = document.getElementById('mobile-menu-close-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+
+  function openDrawer() {
+      mobileDrawerOverlay.classList.remove('hidden');
+      // small delay to allow display:block to apply before opacity transition
+      setTimeout(() => {
+          mobileDrawerOverlay.classList.remove('opacity-0');
+          mobileDrawer.classList.remove('translate-x-full');
+      }, 10);
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      mobileDrawer.focus();
+  }
+
+  function closeDrawer() {
+      mobileDrawer.classList.add('translate-x-full');
+      mobileDrawerOverlay.classList.add('opacity-0');
+      setTimeout(() => {
+          mobileDrawerOverlay.classList.add('hidden');
+      }, 300);
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  mobileMenuBtn.addEventListener('click', openDrawer);
+  mobileMenuCloseBtn.addEventListener('click', closeDrawer);
+  mobileDrawerOverlay.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileDrawer.classList.contains('translate-x-full')) {
+          closeDrawer();
+      }
+  });
+
+  // --- Auth UI Logic ---
+  const guestBanner = document.getElementById('guest-banner');
+  const loginBtns = {
+      desktop: document.getElementById('nav-login-btn-desktop'),
+      mobile: document.getElementById('nav-login-btn-mobile')
+  };
+  const userMenus = {
+      desktop: document.getElementById('desktop-user-menu'),
+      mobile: document.getElementById('mobile-user-menu')
+  };
+  const emailSpans = {
+      desktop: document.getElementById('nav-user-email-desktop'),
+      mobile: document.getElementById('nav-user-email-mobile')
+  };
+  const logoutBtns = {
+      mobile: document.getElementById('nav-logout-btn-mobile')
+  };
+
+  let isUserLoggedIn = false;
+
+  auth.onAuthStateChanged((user) => {
+    isUserLoggedIn = !!user;
+    if (user) {
+      guestBanner.classList.add('hidden');
+      document.querySelector('main').classList.remove('pt-8');
+      
+      loginBtns.desktop.classList.add('hidden');
+      loginBtns.desktop.classList.remove('md:block');
+      loginBtns.mobile.classList.add('hidden');
+      loginBtns.mobile.classList.remove('flex');
+      
+      userMenus.desktop.classList.remove('hidden');
+      userMenus.desktop.classList.add('md:flex');
+      userMenus.mobile.classList.remove('hidden');
+      userMenus.mobile.classList.add('flex');
+      
+      emailSpans.desktop.textContent = user.email;
+      emailSpans.mobile.textContent = user.email;
+    } else {
+      guestBanner.classList.remove('hidden');
+      document.querySelector('main').classList.add('pt-8');
+      
+      loginBtns.desktop.classList.remove('hidden');
+      loginBtns.desktop.classList.add('md:block');
+      loginBtns.mobile.classList.remove('hidden');
+      loginBtns.mobile.classList.add('flex');
+      
+      userMenus.desktop.classList.add('hidden');
+      userMenus.desktop.classList.remove('md:flex');
+      userMenus.mobile.classList.add('hidden');
+      userMenus.mobile.classList.remove('flex');
+    }
+  });
+
+  const handleLogout = () => {
+      signOut(auth).then(() => {
+          window.transitionTo('index.html');
+      }).catch(err => alert("Error logging out: " + err.message));
+  };
+  
+  logoutBtns.mobile.addEventListener('click', handleLogout);
+  
+  // --- Infinite Scroll & Pagination Logic ---
+  const container = document.getElementById('items-container');
+  const refreshBtn = document.getElementById('refresh-btn');
+  const sentinel = document.getElementById('sentinel');
+  const sentinelSpinner = document.getElementById('sentinel-spinner');
+  const sentinelText = document.getElementById('sentinel-text');
+  
+  let currentPage = 0;
+  const itemsPerPage = 12;
+  let hasMore = true;
+  let isLoading = false;
+  let currentFilter = 'All'; // 'All', 'Found', 'Lost'
+  let searchQuery = '';
+
+  const createSkeleton = () => `
+    <div class="col-span-full flex flex-col items-center justify-center py-16 gap-4">
+      <div class="animate-spin rounded-full h-12 w-12 border-4 border-surface-container-highest border-t-primary" aria-hidden="true"></div>
+      <p class="text-secondary font-medium">Loading items...</p>
+    </div>
+  `;
+
+  function renderItems(itemList, append = false) {
+    if (!append && itemList.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-20 text-center">
+          <div class="w-20 h-20 mx-auto bg-surface-container-high rounded-full flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-4xl text-outline">search_off</span>
+          </div>
+          <h3 class="text-xl font-semibold text-on-surface mb-2">No items found</h3>
+          <p class="text-secondary max-w-md mx-auto">It looks empty here. ${isUserLoggedIn ? 'Be the first to post an item!' : 'Check back later or login to post an item.'}</p>
+          ${isUserLoggedIn ? `<button onclick="window.location.href='post.html'" class="mt-6 px-6 py-3 bg-primary text-white font-medium rounded-lg hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary min-h-[44px]">Post the first item</button>` : ''}
+        </div>
+      `;
+      return;
+    }
+    
+    let html = '';
+    itemList.forEach((item) => {
+      const date = item.date_posted ? new Date(item.date_posted).toLocaleDateString() : 'Unknown date';
+      const isLost = item.type && item.type.toLowerCase() === 'lost';
+      const badgeColor = isLost ? 'bg-tertiary-container text-on-tertiary-container' : 'bg-primary-fixed text-on-primary-fixed';
+      const defaultImage = "https://lh3.googleusercontent.com/aida-public/AB6AXuDaNn9v1zfGsW_OiiVeaqDDb7x59KqeaRc22vw95Ou0Agwie5HPYf4BRi0vI_XX8erTjzbcjizGd-aMlovl0KZIQSpwgzkCFidqzetBiDSGA9qIG8AJkTPeSr-wo4EdmWtoZtFgsCy-rp_hBublx41YHN2DkvTepTMurTTabfUKBGPlpODxIQMOLPXx-QMzd0ABavIEw1Kc8u09qyoebZOO0Ei1ENJA6kEFSfqKZi_EKbzqowywA1tsBaxy1ZK2vgzkuQKU8nbAXhdz";
+      
+      html += `
+        <a href="item.html?id=${item.id}" class="block group focus:outline-none focus:ring-2 focus:ring-primary rounded-xl opacity-0 translate-y-8" aria-label="View details for ${item.title}">
+          <article class="bg-surface-container-lowest rounded-xl p-5 sm:p-6 flex flex-col gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] group-hover:shadow-[0_8px_24px_rgba(0,95,175,0.08)] transition-all duration-300 h-full border border-outline-variant/10 group-hover:border-primary/20">
+            <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container">
+              <img alt="Image of ${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${item.image_url || defaultImage}" loading="lazy">
+              <div class="absolute top-3 left-3">
+                <span class="px-3 py-1 ${badgeColor} text-xs font-semibold rounded-full uppercase tracking-wider shadow-sm">${item.type}</span>
+              </div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <h3 class="text-lg sm:text-xl font-headline font-semibold text-on-surface group-hover:text-primary transition-colors">${item.title}</h3>
+              <p class="text-secondary text-sm line-clamp-2">${item.description}</p>
+            </div>
+            <div class="pt-4 flex items-center justify-between text-secondary text-sm border-t border-outline-variant/15 mt-auto">
+              <div class="flex items-center gap-1.5 truncate pr-2">
+                <span class="material-symbols-outlined text-base flex-shrink-0" aria-hidden="true">location_on</span>
+                <span class="truncate">${item.location}</span>
+              </div>
+              <span class="flex-shrink-0 font-medium">${date}</span>
+            </div>
+          </article>
+        </a>
+      `;
+    });
+
+    if (append) {
+      const temp = document.createElement('div');
+      temp.innerHTML = html;
+      const fragments = Array.from(temp.children);
+      fragments.forEach(f => container.appendChild(f));
+      
+      // Animate in the new items
+      gsap.to(fragments, {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power3.out"
+      });
+    } else {
+      container.innerHTML = html;
+      gsap.to("#items-container > a", {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power3.out"
+      });
+    }
+  }
+
+  async function loadItems(page = 0, isRetry = false) {
+    if (isLoading || (!hasMore && page !== 0)) return;
+    isLoading = true;
+    
+    if (page === 0) {
+      container.innerHTML = createSkeleton();
+      sentinelSpinner.classList.add('hidden');
+      sentinelText.classList.add('hidden');
+    } else {
+      sentinelSpinner.classList.remove('hidden');
+      sentinelText.classList.remove('hidden');
+    }
+
+    try {
+      let query = supabase
+        .from('items')
+        .select('*', { count: 'exact' })
+        .order('date_posted', { ascending: false })
+        .range(page * itemsPerPage, (page + 1) * itemsPerPage - 1);
+
+      if (currentFilter !== 'All') {
+        query = query.eq('type', currentFilter);
+      }
+      
+      if (searchQuery) {
+        query = query.ilike('title', `%${searchQuery}%`);
+      }
+
+      const { data: items, count, error } = await query;
+        
+      if (error) throw error;
+      
+      const itemList = items || [];
+      hasMore = (page * itemsPerPage + itemList.length) < count;
+      
+      // Update cache on success
+      if (page === 0) {
+          const cacheKey = 'campus_items_cache';
+          const cacheTimeKey = 'campus_items_cache_time';
+          localStorage.setItem(cacheKey, JSON.stringify(itemList));
+          localStorage.setItem(cacheTimeKey, Date.now().toString());
+      }
+
+      renderItems(itemList, page > 0);
+      currentPage = page;
+
+      if (!hasMore) {
+        sentinelSpinner.classList.add('hidden');
+        sentinelText.textContent = "No more items to load.";
+        sentinelText.classList.remove('hidden');
+      }
+
+    } catch (error) {
+      console.error("Error loading items:", error);
+      
+      // FALLBACK TO CACHE ON FAILURE
+      const cacheKey = 'campus_items_cache';
+      const cachedData = localStorage.getItem(cacheKey);
+      if (page === 0 && cachedData) {
+        console.warn("Fetch failed, falling back to cached items.");
+        renderItems(JSON.parse(cachedData));
+        return;
+      }
+
+      if (page === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-16 text-center bg-error-container/30 rounded-xl border border-error/20 px-4">
+              <span class="material-symbols-outlined text-4xl text-error mb-2" aria-hidden="true">error</span>
+              <p class="text-on-surface font-medium mb-4">Failed to load items: ${error.message}</p>
+              <button id="retry-btn" class="px-6 py-2 min-h-[44px] bg-error text-on-error rounded-lg font-medium hover:bg-error/90 transition-colors focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2">Try Again</button>
+          </div>
+        `;
+        document.getElementById('retry-btn').addEventListener('click', () => loadItems(0, true));
+      }
+    } finally {
+      isLoading = false;
+    }
+  }
+
+  // --- Search & Filter Listeners ---
+  const searchInput = document.querySelector('input[type="text"]');
+  let searchTimeout;
+  searchInput.addEventListener('input', (e) => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      searchQuery = e.target.value.trim();
+      hasMore = true;
+      loadItems(0);
+    }, 500);
+  });
+
+  const filterBtns = document.querySelectorAll('[role="group"] button');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.replace('bg-primary-fixed', 'bg-surface-container-high');
+        b.classList.replace('text-on-primary-fixed', 'text-on-surface');
+        b.classList.replace('bg-tertiary-container', 'bg-surface-container-high');
+        b.classList.replace('text-on-tertiary-container', 'text-on-surface');
+        b.setAttribute('aria-pressed', 'false');
+      });
+
+      const type = btn.textContent;
+      currentFilter = type === 'All Items' ? 'All' : type;
+      
+      if (currentFilter === 'Found') {
+        btn.classList.replace('bg-surface-container-high', 'bg-primary-fixed');
+        btn.classList.add('text-on-primary-fixed');
+      } else if (currentFilter === 'Lost') {
+        btn.classList.replace('bg-surface-container-high', 'bg-tertiary-container');
+        btn.classList.add('text-on-tertiary-container');
+      } else {
+        btn.classList.add('bg-primary', 'text-white'); // Fallback style for 'All'
+      }
+      
+      btn.setAttribute('aria-pressed', 'true');
+      hasMore = true;
+      loadItems(0);
+    });
+  });
+
+  // --- Infinite Scroll Observer ---
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && hasMore && !isLoading) {
+      loadItems(currentPage + 1);
+    }
+  }, { threshold: 0.1 });
+
+  observer.observe(sentinel);
+
+  refreshBtn.addEventListener('click', () => {
+    hasMore = true;
+    loadItems(0);
+  });
+  
+  // Initial load
+  try {
+    loadItems(0);
+  } catch (err) {
+    console.error("Initial load error boundary:", err);
+  }
+
+  // Page fade in
+  gsap.to(document.body, { opacity: 1, duration: 0.4, ease: "power2.inOut" });
+
+  // Intercept all link clicks for smooth transition
+  document.addEventListener('click', (e) => {
+    try {
+      const link = e.target.closest('a');
+      if (link && link.href && !link.target && !link.href.startsWith('#') && !link.href.startsWith('mailto:') && link.hostname === window.location.hostname) {
+          e.preventDefault();
+          window.transitionTo(link.href);
+      }
+    } catch (err) {
+      console.error("Link interception error boundary:", err);
+    }
+  });
+
+  // GSAP Animations for Search Bar and Filter Buttons
+  try {
+    const searchInput = document.querySelector('input[type="text"]');
+    if (searchInput) {
+      searchInput.addEventListener('focus', () => {
+        gsap.to(searchInput, { scale: 1.02, duration: 0.3, ease: "power2.out" });
+      });
+      searchInput.addEventListener('blur', () => {
+        gsap.to(searchInput, { scale: 1, duration: 0.3, ease: "power2.out" });
+      });
+    }
+
+    const filterBtns = document.querySelectorAll('[role="group"] button');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: "back.out(1.7)" });
+      });
+    });
+  } catch (err) {
+    console.error("Animation error boundary:", err);
+  }
+</script>
+</body></html>

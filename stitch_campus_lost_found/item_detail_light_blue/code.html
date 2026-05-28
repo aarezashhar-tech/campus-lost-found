@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vintage Silver Watch - The Ethereal Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#944700",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#3b4951",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "on-primary-container": "#fffdff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#56656e",
+                        "inverse-primary": "#a5c8ff",
+                        "secondary-fixed-dim": "#bac9d3",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#1976d2",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#733600",
+                        "secondary-fixed": "#d6e5ef",
+                        "tertiary-container": "#ba5b00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fffeff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#717783",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "outline-variant": "#c1c6d4",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary-fixed": "#ffdbc7",
+                        "secondary": "#526069",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-tint": "#005faf",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-variant": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "primary": "#005dac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414752",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0f1d25",
+                        "secondary-container": "#d3e2ed"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar: Shared Component JSON Implementation -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-blue-100/50 shadow-sm transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<!-- Logo -->
+<div class="flex-shrink-0 flex items-center">
+<a class="text-xl font-bold tracking-tight flex items-center gap-2 text-primary" href="#">
+<span class="material-symbols-outlined text-primary">search</span>
+<span>Campus Lost &amp; Found</span>
+</a>
+</div>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-slate-600 hover:text-primary font-medium transition-colors duration-200 text-sm tracking-wide" href="#">Home</a>
+<a class="text-slate-600 hover:text-primary font-medium transition-colors duration-200 text-sm tracking-wide" href="#">Post Item</a>
+</div>
+<!-- Trailing Action -->
+<div class="flex items-center">
+<button class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-sm font-semibold rounded-lg text-white bg-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-200 shadow-sm hover:shadow-md">
+                    Login
+                </button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-24 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto min-h-screen">
+<!-- Asymmetric Detail Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+<!-- Visual Anchor (Image side) -->
+<div class="lg:col-span-5 relative group">
+<div class="aspect-[4/5] w-full rounded-[1rem] bg-surface-container overflow-hidden shadow-[0_32px_50px_-12px_rgba(0,95,175,0.06)] relative flex items-center justify-center">
+<!-- Placeholder representing the item, matching the ethereal aesthetic -->
+<img alt="Vintage Silver Watch" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105 opacity-90" data-alt="a minimalist flat lay of a generic sleek mechanical watch resting softly on a smooth light grey plaster surface with soft diffused natural daylight casting subtle cool blue ambient shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnXYRJzEKMnz5lkQZRrHhDy7I2jwLHQmAmreJn5YpihHvqu4AKLaUf4RNtBgob_1O1hQrhNmpUqQw3dXXZDV2XkdqazXTPBeY8kjZMKyJ8Ewer3gfP-qhZt5ANgicaNA50j08qWONaCio-oxnC3h6Dw8E0DX7blaF6c8oGeBXmLRAlCZAw7OxsTp-8C6f81Q4oAOeodftxaRP7Bt3y8LvWShPWF8kjMKjfpZKX0YDfFcWLTdNhcqr-lb-lqPa6zbKUB7g704UeIwV3"/>
+<!-- Subtle inner glow to remove hard edges on image -->
+<div class="absolute inset-0 rounded-[1rem] ring-1 ring-inset ring-outline-variant/10 pointer-events-none"></div>
+</div>
+</div>
+<!-- Contextual Anchor (Details side) -->
+<div class="lg:col-span-7 flex flex-col pt-2 lg:pt-6">
+<!-- Status & Hierarchy -->
+<div class="flex items-center mb-6">
+<span class="inline-flex items-center justify-center px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label text-sm tracking-wide font-semibold shadow-sm">
+                        Found
+                    </span>
+<span class="mx-4 w-1 h-1 rounded-full bg-outline-variant/50"></span>
+<span class="font-label text-sm text-secondary uppercase tracking-widest font-medium">Accessories</span>
+</div>
+<!-- Primary Identity -->
+<h1 class="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold text-on-surface tracking-tight mb-10 leading-[1.1] text-balance">
+                    Vintage Silver Watch
+                </h1>
+<!-- Nested Metadata Card (Recessed layering logic) -->
+<div class="bg-surface-container-low rounded-xl p-6 sm:p-8 flex flex-col gap-6 mb-12">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface flex-shrink-0 flex items-center justify-center shadow-[0_8px_16px_-6px_rgba(0,95,175,0.04)] text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">location_on</span>
+</div>
+<div class="pt-0.5">
+<p class="font-label text-xs uppercase tracking-wider mb-1 text-secondary font-semibold">Location Found</p>
+<p class="font-body text-on-surface text-lg">Main Library, 2nd Floor Reading Room</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface flex-shrink-0 flex items-center justify-center shadow-[0_8px_16px_-6px_rgba(0,95,175,0.04)] text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+</div>
+<div class="pt-0.5">
+<p class="font-label text-xs uppercase tracking-wider mb-1 text-secondary font-semibold">Date Logged</p>
+<p class="font-body text-on-surface text-lg">October 24, 2023</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface flex-shrink-0 flex items-center justify-center shadow-[0_8px_16px_-6px_rgba(0,95,175,0.04)] text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+</div>
+<div class="pt-0.5">
+<p class="font-label text-xs uppercase tracking-wider mb-1 text-secondary font-semibold">Turned in by</p>
+<p class="font-body text-on-surface text-lg">Alex Johnson <span class="text-secondary text-sm ml-1">(Staff)</span></p>
+</div>
+</div>
+</div>
+<!-- Narrative -->
+<div class="mb-14 max-w-2xl">
+<h2 class="font-headline text-lg font-semibold text-on-surface mb-3 tracking-wide uppercase opacity-90 text-sm">Description</h2>
+<p class="font-body text-on-surface-variant text-lg leading-[1.8] text-pretty">
+                        Found this vintage-looking silver mechanical watch left on one of the wooden reading desks near the large east-facing windows. It has a distinctive woven metal mesh strap and a slightly scratched domed glass face. The brand name is partially faded, but it appears to be a classic mid-century style. It's currently being kept safe at the main front desk.
+                    </p>
+</div>
+<!-- Action Resolution -->
+<div class="mt-auto flex">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 rounded-[8px] bg-gradient-to-r from-primary to-primary-container text-white font-body font-semibold text-lg hover:shadow-[0_24px_40px_-10px_rgba(0,95,175,0.25)] hover:-translate-y-0.5 transition-all duration-300">
+<span>This is Mine - Claim It</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

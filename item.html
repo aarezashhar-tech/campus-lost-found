@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Item Detail - Campus Lost &amp; Found</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="manifest" href="/manifest.json">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+      for(let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#944700",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#3b4951",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "on-primary-container": "#fffdff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#56656e",
+                        "inverse-primary": "#a5c8ff",
+                        "secondary-fixed-dim": "#bac9d3",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#1976d2",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#733600",
+                        "secondary-fixed": "#d6e5ef",
+                        "tertiary-container": "#ba5b00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fffeff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#717783",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "outline-variant": "#c1c6d4",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary-fixed": "#ffdbc7",
+                        "secondary": "#526069",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-tint": "#005faf",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-variant": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "primary": "#005dac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414752",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0f1d25",
+                        "secondary-container": "#d3e2ed"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { opacity: 0; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-surface/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-outline-variant/20 shadow-sm font-display transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex-shrink-0 flex items-center">
+                <a class="text-xl font-bold tracking-tight flex items-center gap-2 text-primary focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" href="home.html" aria-label="Home - Campus Lost & Found">
+                    <span aria-hidden="true" class="material-symbols-outlined text-primary">search</span>
+                    <span>Campus Lost &amp; Found</span>
+                </a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="text-slate-600 hover:text-primary font-medium transition-colors duration-200 text-sm tracking-wide focus:outline-none focus:ring-2 focus:ring-primary rounded px-4 py-2" href="home.html">Home</a>
+                <a class="text-slate-600 hover:text-primary font-medium transition-colors duration-200 text-sm tracking-wide focus:outline-none focus:ring-2 focus:ring-primary rounded px-4 py-2" href="post.html">Post Item</a>
+                
+                <div class="flex items-center gap-4">
+                    <button id="nav-login-btn-desktop" class="hidden md:block bg-primary text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="event.preventDefault(); window.transitionTo('index.html')" aria-label="Login">Login</button>
+                    <div id="desktop-user-menu" class="hidden md:flex items-center gap-4">
+                        <span id="nav-user-email-desktop" class="text-sm font-medium text-secondary truncate max-w-[150px]" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="flex items-center ml-4">
+                <button id="mobile-menu-btn" class="p-2 text-on-surface hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" aria-expanded="false" aria-label="Open menu" aria-controls="mobile-drawer">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Slide-out Drawer -->
+<div id="mobile-drawer-overlay" class="fixed inset-0 bg-on-background/50 z-40 hidden transition-opacity duration-300 opacity-0" aria-hidden="true"></div>
+<div id="mobile-drawer" class="fixed top-0 right-0 h-full w-64 bg-surface z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col" aria-label="Mobile Menu" tabindex="-1">
+    <div class="p-4 flex justify-between items-center border-b border-outline-variant/20">
+        <span class="font-bold text-primary">Menu</span>
+        <button id="mobile-menu-close-btn" class="p-2 text-on-surface hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" aria-label="Close menu">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+    </div>
+    <div class="flex flex-col p-4 gap-4 flex-grow">
+        <a class="text-on-surface hover:text-primary font-medium text-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" href="home.html">Home</a>
+        <a class="text-on-surface hover:text-primary font-medium text-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg" href="post.html">Post Item</a>
+    </div>
+    <div class="p-4 border-t border-outline-variant/20 bg-surface-container-lowest">
+        <div id="mobile-auth-container">
+            <button id="nav-login-btn-mobile" class="w-full bg-primary text-white px-6 py-3 min-h-[44px] rounded-lg font-medium hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex justify-center items-center gap-2" onclick="event.preventDefault(); window.transitionTo('index.html')" aria-label="Login">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">login</span> Login
+            </button>
+            <div id="mobile-user-menu" class="hidden flex-col gap-3">
+                <span id="nav-user-email-mobile" class="text-sm font-medium text-secondary truncate block text-center" aria-live="polite"></span>
+                <button id="nav-logout-btn-mobile" class="w-full bg-surface-container-high text-error px-6 py-3 min-h-[44px] rounded-lg font-medium hover:bg-surface-container-highest transition-colors focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 flex justify-center items-center gap-2" aria-label="Logout">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">logout</span> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Canvas -->
+<main id="item-content" class="pt-32 pb-24 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto flex-grow hidden">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+<!-- Visual Anchor (Image side) -->
+<div class="lg:col-span-5 relative group">
+<div class="aspect-[4/5] w-full rounded-[1rem] bg-surface-container overflow-hidden shadow-[0_32px_50px_-12px_rgba(0,95,175,0.06)] relative flex items-center justify-center">
+<img id="item-image" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105 opacity-90" src=""/>
+<div class="absolute inset-0 rounded-[1rem] ring-1 ring-inset ring-outline-variant/10 pointer-events-none"></div>
+</div>
+</div>
+<!-- Contextual Anchor (Details side) -->
+<div class="lg:col-span-7 flex flex-col pt-2 lg:pt-6 h-full">
+<!-- Status & Hierarchy -->
+<div class="flex items-center mb-6">
+<span id="item-type-badge" class="inline-flex items-center justify-center px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label text-sm tracking-wide font-semibold shadow-sm">
+    Found
+</span>
+<span class="mx-4 w-1 h-1 rounded-full bg-outline-variant/50"></span>
+<span id="item-category" class="font-label text-sm text-secondary uppercase tracking-widest font-medium">Accessories</span>
+</div>
+
+<!-- Primary Identity -->
+<h1 id="item-title" class="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold text-on-surface tracking-tight mb-10 leading-[1.1] text-balance">
+    Loading...
+</h1>
+
+<!-- Nested Metadata Card -->
+<div class="bg-surface-container-low rounded-xl p-6 sm:p-8 flex flex-col gap-6 mb-12">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface flex-shrink-0 flex items-center justify-center shadow-sm text-secondary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="pt-0.5">
+<p class="font-label text-xs uppercase tracking-wider mb-1 text-secondary font-semibold">Location</p>
+<p id="item-location" class="font-body text-on-surface text-lg">Loading...</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface flex-shrink-0 flex items-center justify-center shadow-sm text-secondary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div class="pt-0.5">
+<p class="font-label text-xs uppercase tracking-wider mb-1 text-secondary font-semibold">Date Logged</p>
+<p id="item-date" class="font-body text-on-surface text-lg">Loading...</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface flex-shrink-0 flex items-center justify-center shadow-sm text-secondary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="pt-0.5">
+<p class="font-label text-xs uppercase tracking-wider mb-1 text-secondary font-semibold">Contact Email</p>
+<p id="item-author" class="font-body text-on-surface text-lg">Loading...</p>
+</div>
+</div>
+</div>
+
+<!-- Narrative -->
+<div class="mb-14 max-w-2xl">
+<h2 class="font-headline text-lg font-semibold text-on-surface mb-3 tracking-wide uppercase opacity-90 text-sm">Description</h2>
+<p id="item-description" class="font-body text-on-surface-variant text-lg leading-[1.8] text-pretty">
+    Loading...
+</p>
+</div>
+
+<!-- Action Resolution -->
+<div class="mt-auto flex">
+<button id="claim-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 rounded-[8px] bg-gradient-to-r from-primary to-primary-container text-white font-body font-semibold text-lg hover:shadow-[0_24px_40px_-10px_rgba(0,95,175,0.25)] hover:-translate-y-0.5 transition-all duration-300">
+<span id="claim-text">Claim It</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<div id="loading-spinner" class="flex-grow flex items-center justify-center pt-32">
+    <p class="text-xl text-secondary">Loading item details...</p>
+</div>
+
+<script type="module">
+  import { signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import { auth } from './firebase-config.js';
+  import { supabase } from './supabase-config.js';
+
+  window.transitionTo = function(url) {
+      gsap.to(document.body, {
+          opacity: 0,
+          duration: 0.4,
+          ease: "power2.inOut",
+          onComplete: () => {
+              window.location.href = url;
+          }
+      });
+  };
+
+  // --- Mobile Drawer Logic ---
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenuCloseBtn = document.getElementById('mobile-menu-close-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+
+  function openDrawer() {
+      mobileDrawerOverlay.classList.remove('hidden');
+      setTimeout(() => {
+          mobileDrawerOverlay.classList.remove('opacity-0');
+          mobileDrawer.classList.remove('translate-x-full');
+      }, 10);
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      mobileDrawer.focus();
+  }
+
+  function closeDrawer() {
+      mobileDrawer.classList.add('translate-x-full');
+      mobileDrawerOverlay.classList.add('opacity-0');
+      setTimeout(() => {
+          mobileDrawerOverlay.classList.add('hidden');
+      }, 300);
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  mobileMenuBtn.addEventListener('click', openDrawer);
+  mobileMenuCloseBtn.addEventListener('click', closeDrawer);
+  mobileDrawerOverlay.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileDrawer.classList.contains('translate-x-full')) {
+          closeDrawer();
+      }
+  });
+
+  // --- Auth UI Logic ---
+  const loginBtns = {
+      desktop: document.getElementById('nav-login-btn-desktop'),
+      mobile: document.getElementById('nav-login-btn-mobile')
+  };
+  const userMenus = {
+      desktop: document.getElementById('desktop-user-menu'),
+      mobile: document.getElementById('mobile-user-menu')
+  };
+  const emailSpans = {
+      desktop: document.getElementById('nav-user-email-desktop'),
+      mobile: document.getElementById('nav-user-email-mobile')
+  };
+  const logoutBtns = {
+      mobile: document.getElementById('nav-logout-btn-mobile')
+  };
+
+  auth.onAuthStateChanged((user) => {
+      if (user) {
+          loginBtns.desktop.classList.add('hidden');
+          loginBtns.desktop.classList.remove('md:block');
+          loginBtns.mobile.classList.add('hidden');
+          loginBtns.mobile.classList.remove('flex');
+          
+          userMenus.desktop.classList.remove('hidden');
+          userMenus.desktop.classList.add('md:flex');
+          userMenus.mobile.classList.remove('hidden');
+          userMenus.mobile.classList.add('flex');
+          
+          emailSpans.desktop.textContent = user.email;
+          emailSpans.mobile.textContent = user.email;
+      } else {
+          loginBtns.desktop.classList.remove('hidden');
+          loginBtns.desktop.classList.add('md:block');
+          loginBtns.mobile.classList.remove('hidden');
+          loginBtns.mobile.classList.add('flex');
+          
+          userMenus.desktop.classList.add('hidden');
+          userMenus.desktop.classList.remove('md:flex');
+          userMenus.mobile.classList.add('hidden');
+          userMenus.mobile.classList.remove('flex');
+      }
+  });
+
+  const handleLogout = () => {
+      signOut(auth).then(() => {
+          window.transitionTo('index.html');
+      }).catch(err => alert("Error logging out: " + err.message));
+  };
+  
+  logoutBtns.mobile.addEventListener('click', handleLogout);
+
+  // Get the item ID from the URL (e.g., item.html?id=12345)
+  const urlParams = new URLSearchParams(window.location.search);
+  const itemId = urlParams.get('id');
+
+  if (!itemId) {
+      document.getElementById('loading-spinner').innerHTML = '<p class="text-error font-medium text-xl">Item not found.</p>';
+  } else {
+      loadItemDetails(itemId);
+  }
+
+  async function loadItemDetails(id) {
+      try {
+          const { data: item, error } = await supabase
+              .from('items')
+              .select('*')
+              .eq('id', id)
+              .single();
+
+          if (error) {
+              if (error.code === 'PGRST116') {
+                  document.getElementById('loading-spinner').innerHTML = '<p class="text-error font-medium text-xl">Item not found.</p>';
+              } else {
+                  throw error;
+              }
+              return;
+          }
+
+          if (item) {
+              // Update the page with the item's details
+              document.getElementById('item-image').src = item.image_url || 'https://via.placeholder.com/600x800';
+              document.getElementById('item-title').textContent = item.title || 'Untitled';
+              document.getElementById('item-category').textContent = item.category || 'Uncategorized';
+              document.getElementById('item-location').textContent = item.location || 'Unknown Location';
+              document.getElementById('item-date').textContent = item.date_found || 'Unknown Date';
+              document.getElementById('item-author').textContent = item.author_email || 'No email provided';
+              document.getElementById('item-description').textContent = item.description || 'No description provided.';
+
+              // Style the badge based on type
+              const badge = document.getElementById('item-type-badge');
+              badge.textContent = item.type;
+              if (item.type && item.type.toLowerCase() === 'lost') {
+                  badge.className = "inline-flex items-center justify-center px-4 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-sm tracking-wide font-semibold shadow-sm";
+                  document.getElementById('claim-text').textContent = "I found this! Contact Owner";
+              } else {
+                  badge.className = "inline-flex items-center justify-center px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label text-sm tracking-wide font-semibold shadow-sm";
+                  document.getElementById('claim-text').textContent = "This is mine! Claim It";
+              }
+
+              // Connect the "Claim" button functionality
+              const claimBtn = document.getElementById('claim-btn');
+              if (item.author_email) {
+                  claimBtn.addEventListener('click', () => {
+                      const subject = encodeURIComponent(`Regarding your Campus Lost & Found post: ${item.title}`);
+                      const body = encodeURIComponent(`Hi,\n\nI am contacting you regarding the "${item.title}" you posted on Campus Lost & Found.\n\n`);
+                      // Force Gmail compose
+                      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(item.author_email)}&su=${subject}&body=${body}`;
+                      window.open(gmailUrl, '_blank');
+                  });
+              } else {
+                  claimBtn.disabled = true;
+                  claimBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                  document.getElementById('claim-text').textContent = "No contact email available";
+              }
+
+              // Show the content, hide the spinner
+              document.getElementById('loading-spinner').classList.add('hidden');
+              document.getElementById('item-content').classList.remove('hidden');
+
+              // GSAP Animations
+              gsap.from("#item-image", { scale: 1.2, opacity: 0, duration: 1.2, ease: "power3.out" });
+              gsap.from(".lg\\:col-span-7 > *", { y: 30, opacity: 0, duration: 0.8, stagger: 0.15, ease: "power3.out", delay: 0.2 });
+              gsap.to("#claim-btn", { scale: 1.05, duration: 0.8, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1 });
+
+          }
+      } catch (error) {
+          console.error("Error fetching item:", error);
+          document.getElementById('loading-spinner').innerHTML = `<p class="text-error font-medium text-xl">Error loading item: ${error.message}</p>`;
+      }
+  }
+
+  // Page fade in
+  gsap.to(document.body, { opacity: 1, duration: 0.4, ease: "power2.inOut" });
+
+  // Intercept all link clicks for smooth transition
+  document.addEventListener('click', (e) => {
+      const link = e.target.closest('a');
+      if (link && link.href && !link.target && !link.href.startsWith('#') && !link.href.startsWith('mailto:') && link.hostname === window.location.hostname) {
+          e.preventDefault();
+          window.transitionTo(link.href);
+      }
+  });
+</script>
+</body></html>

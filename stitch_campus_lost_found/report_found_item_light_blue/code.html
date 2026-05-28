@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report Found Item - Campus Lost &amp; Found</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#944700",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#3b4951",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "on-primary-container": "#fffdff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#56656e",
+                        "inverse-primary": "#a5c8ff",
+                        "secondary-fixed-dim": "#bac9d3",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#1976d2",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#733600",
+                        "secondary-fixed": "#d6e5ef",
+                        "tertiary-container": "#ba5b00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fffeff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#717783",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "outline-variant": "#c1c6d4",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary-fixed": "#ffdbc7",
+                        "secondary": "#526069",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-tint": "#005faf",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-variant": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "primary": "#005dac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414752",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0f1d25",
+                        "secondary-container": "#d3e2ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; color: #191c1e; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pt-24 pb-12">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-white dark:bg-background-dark backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm font-display">
+<div class="flex justify-between items-center h-16 px-4 md:px-8 max-w-7xl mx-auto">
+<div class="flex items-center gap-10">
+<div class="text-xl font-bold text-primary flex items-center gap-2"><span class="material-symbols-outlined">archive</span> Campus Lost &amp; Found</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-semibold text-primary border-b-2 border-primary py-5" href="#">Post Item</a>
+</div>
+</div>
+<div class="flex items-center">
+<button class="px-5 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded shadow-sm transition-all active:scale-95">Login</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+<header class="mb-10 text-center">
+<h1 class="font-headline text-3xl font-bold text-on-surface mb-2 tracking-tight">Report Found Item</h1>
+<p class="font-body text-secondary text-lg">Help return a lost belonging to its owner.</p>
+</header>
+<div class="bg-surface-container-lowest rounded-xl p-8 mb-8">
+<form action="#" class="space-y-8" method="POST">
+<!-- Image Upload (Dashed Border) -->
+<div>
+<label class="block font-label text-sm font-medium text-on-surface-variant mb-2">Item Photo</label>
+<div class="mt-1 flex justify-center px-6 pt-10 pb-12 border-2 border-outline-variant border-dashed rounded-lg bg-surface-container-low/50 hover:bg-surface-container-low transition-colors duration-200 cursor-pointer">
+<div class="space-y-2 text-center">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="add_photo_alternate">add_photo_alternate</span>
+<div class="flex text-sm text-on-surface-variant justify-center">
+<span class="relative cursor-pointer rounded-md font-medium text-primary hover:text-primary-container focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary">
+<span>Upload a file</span>
+</span>
+<p class="pl-1">or drag and drop</p>
+</div>
+<p class="text-xs text-secondary">PNG, JPG, GIF up to 10MB</p>
+</div>
+</div>
+</div>
+<!-- Form Fields Grid -->
+<div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
+<!-- Item Name -->
+<div class="sm:col-span-2">
+<label class="block font-label text-sm font-medium text-on-surface-variant mb-1" for="item-name">Item Name</label>
+<div class="mt-1">
+<input class="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-outline-variant/30 rounded-lg bg-surface-container-high py-3 px-4 text-on-surface" id="item-name" name="item-name" placeholder="e.g. Blue Hydro Flask" type="text"/>
+</div>
+</div>
+<!-- Category -->
+<div>
+<label class="block font-label text-sm font-medium text-on-surface-variant mb-1" for="category">Category</label>
+<div class="mt-1">
+<select class="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-outline-variant/30 rounded-lg bg-surface-container-high py-3 px-4 text-on-surface" id="category" name="category">
+<option>Electronics</option>
+<option>Clothing</option>
+<option>Keys &amp; Cards</option>
+<option>Books &amp; Supplies</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+<!-- Date Found -->
+<div>
+<label class="block font-label text-sm font-medium text-on-surface-variant mb-1" for="date-found">Date Found</label>
+<div class="mt-1">
+<input class="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-outline-variant/30 rounded-lg bg-surface-container-high py-3 px-4 text-on-surface" id="date-found" name="date-found" type="date"/>
+</div>
+</div>
+<!-- Location -->
+<div class="sm:col-span-2">
+<label class="block font-label text-sm font-medium text-on-surface-variant mb-1" for="location">Location Found</label>
+<div class="mt-1">
+<input class="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-outline-variant/30 rounded-lg bg-surface-container-high py-3 px-4 text-on-surface" id="location" name="location" placeholder="e.g. Student Union Library, 2nd Floor" type="text"/>
+</div>
+</div>
+<!-- Description -->
+<div class="sm:col-span-2">
+<label class="block font-label text-sm font-medium text-on-surface-variant mb-1" for="description">Description</label>
+<div class="mt-1">
+<textarea class="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-outline-variant/30 rounded-lg bg-surface-container-high py-3 px-4 text-on-surface resize-none" id="description" name="description" placeholder="Provide details like color, brand, or unique identifying marks..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-4">
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-DEFAULT shadow-sm text-sm font-medium text-white bg-gradient-to-r from-primary to-primary-container hover:from-primary-container hover:to-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-300" type="submit">
+                        Post Found Item
+                    </button>
+</div>
+</form>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Campus Lost &amp; Found - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#944700",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#3b4951",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "on-primary-container": "#fffdff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#56656e",
+                        "inverse-primary": "#a5c8ff",
+                        "secondary-fixed-dim": "#bac9d3",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#1976d2",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#733600",
+                        "secondary-fixed": "#d6e5ef",
+                        "tertiary-container": "#ba5b00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fffeff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#717783",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "outline-variant": "#c1c6d4",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary-fixed": "#ffdbc7",
+                        "secondary": "#526069",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-tint": "#005faf",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-variant": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "primary": "#005dac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414752",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0f1d25",
+                        "secondary-container": "#d3e2ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-surface/80 backdrop-blur-[20px];
+            }
+            .primary-gradient {
+                @apply bg-gradient-to-r from-primary to-primary-container;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-blue-100 dark:border-slate-800 font-display antialiased">
+<div class="flex justify-between items-center h-16 px-4 sm:px-8 max-w-7xl mx-auto">
+<!-- Brand -->
+<div class="text-xl font-bold text-primary" style="">Campus Lost &amp; Found</div>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center space-x-1">
+<a class="text-primary font-semibold px-4 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 transition-colors" href="#" style="">Home</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/10 px-4 py-2 rounded-lg transition-colors font-medium" href="#" style="">Post Item</a>
+</div>
+<!-- Trailing Action -->
+<div class="hidden md:block">
+<button class="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity" style="">Login</button>
+</div>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-primary p-2" style="">
+<span class="material-symbols-outlined" style="">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+<!-- Hero Section -->
+<section class="text-center space-y-6 pt-8 pb-4">
+<h1 class="text-4xl md:text-5xl font-headline font-semibold text-on-surface tracking-tight" style="">Campus Lost &amp; Found</h1>
+<p class="text-lg text-secondary max-w-2xl mx-auto leading-relaxed" style="">A curated gallery of lost and found items across campus. Search below or browse recent discoveries.</p>
+<!-- Search Bar -->
+<div class="max-w-xl mx-auto mt-8 relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" style="">search</span>
+</div>
+<input class="w-full bg-surface-container-high border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder-outline focus:ring-2 focus:ring-surface-tint focus:ring-opacity-50 transition-all duration-300 shadow-sm group-hover:bg-surface-container-highest" placeholder="Search lost items..." type="text">
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap justify-center gap-3 mt-6">
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface font-medium hover:bg-surface-container-highest transition-colors" style="">All Items</button>
+<button class="px-5 py-2 rounded-full bg-primary-fixed text-on-primary-fixed font-medium hover:bg-primary-fixed-dim transition-colors" style="">Found</button>
+<button class="px-5 py-2 rounded-full bg-tertiary-container text-on-tertiary-container font-medium hover:opacity-90 transition-colors" style="">Lost</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-low text-secondary font-medium hover:bg-surface-container transition-colors border border-outline-variant/15" style="">Electronics</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-low text-secondary font-medium hover:bg-surface-container transition-colors border border-outline-variant/15" style="">Accessories</button>
+</div>
+</section>
+<!-- Bento Grid Feed -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: Found Item -->
+<article class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-4 shadow-[0_8px_30px_rgb(0,95,175,0.04)] hover:shadow-[0_8px_30px_rgb(0,95,175,0.08)] transition-shadow duration-300">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container">
+<img alt="Lost phone" class="w-full h-full object-cover" data-alt="close-up of a sleek black smartphone lying on a light wood study table with soft afternoon sunlight filtering through a window" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaNn9v1zfGsW_OiiVeaqDDb7x59KqeaRc22vw95Ou0Agwie5HPYf4BRi0vI_XX8erTjzbcjizGd-aMlovl0KZIQSpwgzkCFidqzetBiDSGA9qIG8AJkTPeSr-wo4EdmWtoZtFgsCy-rp_hBublx41YHN2DkvTepTMurTTabfUKBGPlpODxIQMOLPXx-QMzd0ABavIEw1Kc8u09qyoebZOO0Ei1ENJA6kEFSfqKZi_EKbzqowywA1tsBaxy1ZK2vgzkuQKU8nbAXhdz" style="">
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-semibold rounded-full uppercase tracking-wider" style="">Found</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<h3 class="text-xl font-headline font-semibold text-on-surface" style="">Black iPhone 13</h3>
+<p class="text-secondary text-sm line-clamp-2" style="">Found near the main library entrance. Has a clear case with a slight crack on the bottom left corner.</p>
+</div>
+<div class="pt-4 flex items-center justify-between text-secondary text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base" style="">location_on</span>
+<span class="" style="">Main Library</span>
+</div>
+<span class="" style="">Oct 24</span>
+</div>
+</article>
+<!-- Card 2: Lost Item -->
+<article class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-4 shadow-[0_8px_30px_rgb(0,95,175,0.04)] hover:shadow-[0_8px_30px_rgb(0,95,175,0.08)] transition-shadow duration-300">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container">
+<img alt="Lost keys" class="w-full h-full object-cover" data-alt="a set of silver keys with a blue lanyard resting on a concrete bench in an outdoor campus setting with soft overcast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YfZArJm5suzN61AH8hK0QzjxNAHeJXppHdjCa8CcnUIiumjh6XlhZPHtWCNKBgUz5ckBaDXGTj2Ef4_3a2jTfzEQbUVgJY6kEc6KxWSuvBASB41Wo8IB8Tkf0tdsbh4nDK6yzCXlMRAKj1degMzm8OZKF3UwoZCZAO7_2zslfLHCIYtuADksmVHYU8rJaK7oD0os8fz0V0GOhihy8DTlyQJSwGvMr-9ZVomPm_j9qk-EzvHff5CGmwmtMfMbExBBM8JgTq54rEZo" style="">
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-xs font-semibold rounded-full uppercase tracking-wider" style="">Lost</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<h3 class="text-xl font-headline font-semibold text-on-surface" style="">Dorm Keys with Lanyard</h3>
+<p class="text-secondary text-sm line-clamp-2" style="">Lost my dorm keys attached to a blue university lanyard. Might have dropped them near the Science Building.</p>
+</div>
+<div class="pt-4 flex items-center justify-between text-secondary text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base" style="">location_on</span>
+<span class="" style="">Science Bldg</span>
+</div>
+<span class="" style="">Oct 23</span>
+</div>
+</article>
+<!-- Card 3: Found Item -->
+<article class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-4 shadow-[0_8px_30px_rgb(0,95,175,0.04)] hover:shadow-[0_8px_30px_rgb(0,95,175,0.08)] transition-shadow duration-300">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container">
+<img alt="Lost backpack" class="w-full h-full object-cover" data-alt="a grey canvas backpack sitting alone on a plush modern sofa in a bright, airy student center lounge area" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCudyaTcTelqKAdVfvJ_oKncjdR96eQZ_yf3d7vX7xDOvCPkhaqmFiZ9pCvwax2fUxZE4cQfqbSsH4Oh4Je84bbsuEswoSu6BQqTRHgbiaBZ8SoKKOI-Mkz8S89ine7-y0RiDA-SmrS3FU_wYsGNev1XWQlt6hqZmMrvzfIR7IN1-0Em29Dwo1aMlGOUugTH_IxfJWFMXVPVDRGnKetkq-t65PXG-GWJDfZPbctOYy0R66J-5k11vxUzLXU20Ao-NylCwT-iry3kXz4" style="">
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-semibold rounded-full uppercase tracking-wider" style="">Found</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<h3 class="text-xl font-headline font-semibold text-on-surface" style="">Grey Canvas Backpack</h3>
+<p class="text-secondary text-sm line-clamp-2" style="">Left unattended in the Student Center lounge area on the second floor.</p>
+</div>
+<div class="pt-4 flex items-center justify-between text-secondary text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base" style="">location_on</span>
+<span class="" style="">Student Center</span>
+</div>
+<span class="" style="">Oct 22</span>
+</div>
+</article>
+<!-- Card 4: Found Item (Text only focus) -->
+<article class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-4 shadow-[0_8px_30px_rgb(0,95,175,0.04)] hover:shadow-[0_8px_30px_rgb(0,95,175,0.08)] transition-shadow duration-300 sm:col-span-2 lg:col-span-1">
+<div class="flex justify-between items-start">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-semibold rounded-full uppercase tracking-wider" style="">Found</span>
+<span class="material-symbols-outlined text-secondary" style="">watch</span>
+</div>
+<div class="flex-1 space-y-2 mt-2">
+<h3 class="text-xl font-headline font-semibold text-on-surface" style="">Silver Casio Watch</h3>
+<p class="text-secondary text-sm" style="">Found a classic silver Casio digital watch in the men's locker room at the gym. Turned it into the front desk.</p>
+</div>
+<div class="pt-4 flex items-center justify-between text-secondary text-sm border-t border-outline-variant/15 mt-auto">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base" style="">location_on</span>
+<span class="" style="">Gym Locker Room</span>
+</div>
+<span class="" style="">Oct 21</span>
+</div>
+</article>
+<!-- Card 5: Lost Item -->
+<article class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-4 shadow-[0_8px_30px_rgb(0,95,175,0.04)] hover:shadow-[0_8px_30px_rgb(0,95,175,0.08)] transition-shadow duration-300 lg:col-span-2">
+<div class="flex flex-col sm:flex-row gap-6 h-full">
+<div class="relative w-full sm:w-1/2 aspect-[4/3] sm:aspect-auto sm:h-full rounded-lg overflow-hidden bg-surface-container">
+<img alt="Lost water bottle" class="w-full h-full object-cover" data-alt="a vibrant orange hydroflask water bottle resting on green grass in a sunlit campus quad area" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZk8ZKkyiTEQqqMDRVQk2JvVA4dPuaP2sk6RGX-v2n_vDbgXHQORPUMOxB6xZziHCSRp9D2n0yZIIo5BI1U-rVFLHWmuI7oaoXE2vnvUtKTTQqsGh4Svo7oCbsomwxpDnMhiuzw5abptj0Y0uBjVcTHwI5LyI4p-gbYFdffm6gRaWL2TlfyuveJdNrupgkZQ8DXyl5cJmaedb6EHrTnu7rv7NNcUdqfCpHGLVdZBW0LHTP1Xu7CAvsvo8Cyt8dekdWnvMtsoFV3PSL" style="">
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-xs font-semibold rounded-full uppercase tracking-wider" style="">Lost</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-center space-y-4">
+<div>
+<h3 class="text-2xl font-headline font-semibold text-on-surface mb-2" style="">Orange Hydroflask</h3>
+<p class="text-secondary text-sm leading-relaxed" style="">I left my bright orange 32oz Hydroflask on the quad grass near the oak tree after my 2 PM class. It has a few climbing stickers on the back.</p>
+</div>
+<div class="pt-4 flex items-center gap-6 text-secondary text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base" style="">location_on</span>
+<span class="" style="">Main Quad</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base" style="">calendar_today</span>
+<span class="" style="">Oct 20</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- Load More -->
+<div class="flex justify-center pt-8">
+<button class="bg-surface-container-high text-on-surface px-8 py-3 rounded-full font-medium hover:bg-surface-container-highest transition-colors" style="">Load Archive</button>
+</div>
+</main>
+</body></html>
