@@ -569,6 +569,19 @@
             });
         }
 
+        function dataURLtoFile(dataurl, filename = 'upload.jpg') {
+            const arr = dataurl.split(',');
+            const mimeMatch = arr[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+            const bstr = atob(arr[arr.length - 1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new File([u8arr], filename, { type: mime });
+        }
+
         async function uploadToCloudinary(file) {
             let attempts = 0;
             const maxAttempts = 3;
@@ -638,8 +651,7 @@
 
                     // If we have a local image and no Cloudinary URL yet
                     if (item.imageBase64 && (!finalImageUrl || finalImageUrl.includes('via.placeholder.com'))) {
-                        const blob = await (await fetch(item.imageBase64)).blob();
-                        const file = new File([blob], "upload.jpg", { type: 'image/jpeg' });
+                        const file = dataURLtoFile(item.imageBase64, 'upload.jpg');
                         finalImageUrl = await uploadToCloudinary(file);
                         item.postData.image_url = finalImageUrl;
                     }
